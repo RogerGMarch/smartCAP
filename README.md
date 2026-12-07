@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartCAP
 
-## Getting Started
+**Finalist at the Sahlgrenska Global Health Hackathon 2025 (Barcelona).**
 
-First, run the development server:
+Live demo: **[smart-cap.vercel.app](https://smart-cap.vercel.app)**
+
+Primary-care centres (CAPs) in Barcelona can get saturated without warning, and the people hit hardest are often elderly patients who can't easily go elsewhere. SmartCAP is a prototype digital twin of the city's CAP network: a map that shows how busy each centre is and how reachable it is on foot.
+
+## What it does
+
+- Maps around 140 primary-care centres in Barcelona.
+- Colour-codes each centre by occupancy (green below 50%, yellow below 75%, red above) and shows an estimated wait time.
+- Click a centre to see its **5-minute walking isochrone**, i.e. the area of the city that can reach it quickly.
+- Search and browse centres from a sidebar with address and contact details.
+
+During the hackathon, occupancy and wait times were **simulated**. The aim was to show what the tool would look like once fed with real-time data from the health system. This repository contains the web front end. The outbreak-detection dashboard built with the team (R Shiny) is not included here.
+
+## Stack
+
+- **Next.js 15**, React 19, Tailwind CSS
+- **Mapbox GL JS** for the map
+- **OpenRouteService** for precomputed walking isochrones (`public/data/isochrones.geojson`)
+- Facility data in `public/data/caps_final.csv`
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then open http://localhost:3000.
